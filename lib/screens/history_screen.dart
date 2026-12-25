@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/booking_provider.dart';
 import '../widgets/section_title.dart';
 
+// Halaman untuk menampilkan riwayat transaksi booking pelanggan.
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
