@@ -1,3 +1,4 @@
+// Model untuk menyimpan detail setiap layanan dalam transaksi booking.
 class BookingServiceItem {
   const BookingServiceItem({
     required this.serviceId,
