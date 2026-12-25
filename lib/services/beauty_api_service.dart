@@ -19,6 +19,7 @@ class BeautyQuote {
   }
 }
 
+// Service untuk mengambil inspirasi kecantikan dari REST API.
 class BeautyApiService {
   static const String _url = 'https://dummyjson.com/quotes/random';
 
