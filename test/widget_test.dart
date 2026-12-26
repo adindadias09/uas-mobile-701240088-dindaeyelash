@@ -1,30 +1,27 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:dinda_eyelash/main.dart';
+import 'package:dinda_eyelash/models/service_model.dart';
+import 'package:dinda_eyelash/providers/cart_provider.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('keranjang menghitung jumlah item dan total harga', () {
+    const classic = EyelashService(
+      id: 'svc1',
+      name: 'Classic',
+      description: 'Natural',
+      price: 50000,
+    );
+    final cart = CartProvider();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    cart.addService(classic);
+    cart.addService(classic);
+    expect(cart.totalItems, 2);
+    expect(cart.totalPrice, 100000);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    cart.decreaseQuantity('svc1');
+    expect(cart.totalPrice, 50000);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    cart.removeService('svc1');
+    expect(cart.items, isEmpty);
   });
 }
