@@ -38,7 +38,7 @@ Konfigurasi Firebase ada di `lib/firebase_options.dart`.
 ## Tautan
 - Versi web: https://dindaeyelash-30e00.web.app
 - APK: https://github.com/adindadias09/uas-mobile-701240088-dindaeyelash/releases/tag/v1.0.0
-- Video: - Video: https://youtu.be/YV2AvsYNDBY
+- Video: https://youtu.be/YV2AvsYNDBY
 
 ## Sumber aset
-Gambar di `assets/images/`: (tulis sumber gambarnya di sini)
+Gambar di `assets/images/`: dari google & ai & pinteres
